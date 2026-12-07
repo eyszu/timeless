@@ -1,0 +1,28 @@
+:root{--bg:#fafaf7;--fg:#1d1d1b;--muted:#6b6b66;--line:#e2e1da;--accent:#1f5f5b;--card:#fff;--err:#a4262c;--ok:#1b6e3c}
+@media(prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ececE6;--muted:#9a9a92;--line:#2c2c29;--accent:#6bc2bb;--card:#1c1c1a;--err:#ff8a8f;--ok:#7fd69b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Georgia,'Times New Roman',serif}
+a{color:var(--accent)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;max-width:720px;margin:0 auto;padding:16px;border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:1.2rem;text-decoration:none;color:var(--fg)}
+nav{display:flex;gap:14px;font:14px system-ui,sans-serif;flex-wrap:wrap}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{line-height:1.2}
+.muted{color:var(--muted);font:14px system-ui,sans-serif}
+.card{max-width:480px;margin:40px auto;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.post{padding:16px 0;border-bottom:1px solid var(--line)}
+.post h2{margin:0 0 4px}
+.post h2 a{text-decoration:none;color:var(--fg)}
+.body{white-space:pre-wrap}
+form{display:grid;gap:12px;font-family:system-ui,sans-serif}
+label{display:grid;gap:4px;font-size:14px}
+input,textarea,select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg)}
+textarea{min-height:200px}
+button{font:600 14px system-ui,sans-serif;padding:8px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);cursor:pointer}
+button.link{background:none;border:0;color:var(--accent);padding:0}
+button.ghost{background:none;color:var(--accent)}
+.err{color:var(--err);font:14px system-ui,sans-serif}
+.ok{color:var(--ok);font:14px system-ui,sans-serif}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.comment{padding:10px 0;border-top:1px solid var(--line)}
+.badge{font:12px system-ui,sans-serif;border:1px solid var(--line);border-radius:10px;padding:0 8px;color:var(--muted)}

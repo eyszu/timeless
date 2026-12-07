@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Enigma</RootNamespace>
+    <AssemblyName>Enigma</AssemblyName>
+    <PackageId>Enigma</PackageId>
+    <Version>0.1.0</Version>
+    <Description>A fast, fully async, Express-style web microframework for .NET on Linux (epoll).</Description>
+    <PackageTags>http;server;epoll;linux;express;middleware;multipart</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Enigma.Postgres</RootNamespace>
+    <AssemblyName>Enigma.Postgres</AssemblyName>
+    <Version>0.1.0</Version>
+    <Description>A small async PostgreSQL client (wire protocol v3) with a pool and transactions. No ORM.</Description>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+</Project>
