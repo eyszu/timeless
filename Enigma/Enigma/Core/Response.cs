@@ -59,6 +59,9 @@ public sealed class Response : IBufferWriter<byte>
     /// <summary>True once <c>Send</c>, <c>Json</c>, <c>End</c> or similar ran. Sending twice is an error.</summary>
     public bool Sent { get; internal set; }
 
+    /// <summary>The request this response answers (view engines use it to expose <c>req.Set(...)</c> values to templates).</summary>
+    public Request Request => _req;
+
     public int StatusCode { get; private set; } = 200;
 
     internal void Begin(Request req, ByteBuffer output)
