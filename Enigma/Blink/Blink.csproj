@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Blink</RootNamespace>
+    <AssemblyName>Blink</AssemblyName>
+    <PackageId>Blink.Templates</PackageId>
+    <Version>0.1.0</Version>
+    <Description>Blink: a fast Jinja/Nunjucks-style HTML template engine for .NET. No dependencies.</Description>
+    <PackageTags>template;templates;jinja;nunjucks;html;razor-alternative</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+</Project>

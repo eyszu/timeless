@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Blink</RootNamespace>
+    <AssemblyName>Blink.Enigma</AssemblyName>
+    <PackageId>Blink.Enigma</PackageId>
+    <Version>0.1.0</Version>
+    <Description>Blink templates for the Enigma web framework: app.UseBlink("views") and res.Render("home", model).</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Blink/Blink.csproj" />
+    <ProjectReference Include="../Enigma/Enigma.csproj" />
+  </ItemGroup>
+</Project>
