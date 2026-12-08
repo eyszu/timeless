@@ -35,7 +35,7 @@ public sealed record AppConfig(
         return new AppConfig(
             Port: port,
             BaseUrl: (Env("BASE_URL") ?? $"http://localhost:{port}").TrimEnd('/'),
-            DatabaseUrl: Env("DATABASE_URL") ?? "postgres://asyong:asyong@localhost:5432/blog",
+            DatabaseUrl: Env("DATABASE_URL") ?? "postgres://postgres:postgres@localhost:5432/blog",
             MigrateOnStart: Bool("MIGRATE_ON_START", development),
             Pbkdf2Iterations: Int("PBKDF2_ITERATIONS", 600_000),
             RateLimitPerMinute: Int("RATE_LIMIT_PER_MINUTE", 30),

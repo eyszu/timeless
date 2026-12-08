@@ -10,6 +10,8 @@ cd BlogApp
 dotnet run -c Release                     # migrates on start in development; http://localhost:3000
 ```
 
+Settings are read from environment variables, and from a `.env` file if there is one (`cp .env.example .env`). The app looks in the current directory and up to four parents, so `BlogApp/` or the project root both work, and the console says which file it loaded. Real environment variables win over `.env`. Remember `BASE_URL` if you change `PORT`: it is used for the links in emails.
+
 Register in the browser. The verification email is **printed in the console** (look for `[email] to=...` and the `/verify?token=...` link). Open the link, sign in, write.
 
 To send real email, set `SMTP_HOST` (and `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM`); see `.env.example`. Nothing else changes.
@@ -71,6 +73,7 @@ BlogApp/
   Services/         password hashing, tokens, email (console/SMTP + queue), validation
   Cli/Migrator.cs   migration runner
   migrations/       *.up.sql / *.down.sql
+  views/            Blink templates for the server-rendered pages (/verify, 404)
   wwwroot/          the front end (no build step)
 e2e/                Node.js tests (node:test, no framework)
 ```

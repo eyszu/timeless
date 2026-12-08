@@ -1,3 +1,4 @@
+using Blink;
 using System.Net;
 using Enigma;
 using Enigma.Postgres;
@@ -61,8 +62,7 @@ public static class AuthApi
                 VerifyResult.Expired => (410, "Link expired", "This link has expired. Sign in and request a new one."),
                 _ => (400, "Invalid link", "This link is invalid or was already used."),
             };
-            res.Status(status);
-            await res.Html($"<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>{title}</title><link rel=stylesheet href=/style.css><main class=card><h1>{title}</h1><p>{WebUtility.HtmlEncode(text)}</p><p><a href='/#/login'>Go to sign in</a></p></main>");
+            await res.Status(status).Render("message", new { title, text, link = "/#/login", linkText = "Go to sign in" });
         });
 
         r.Post("/api/auth/resend-verification", limiter.For("auth"), async (req, res) =>

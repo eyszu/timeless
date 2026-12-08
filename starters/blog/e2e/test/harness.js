@@ -4,12 +4,17 @@ import net from 'node:net';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomBytes } from 'node:crypto';
+import fs from 'node:fs';
+import os from 'node:os';
 import pg from 'pg';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const appDir = path.resolve(here, '../../BlogApp');
-export const dll = process.env.BLOG_DLL || path.join(appDir, 'bin/Release/net10.0/BlogApp.dll');
+export const dll = process.env.BLOG_DLL || path.join(appDir, 'bin/Release/net8.0/BlogApp.dll');
 export const adminUrl = process.env.PG_ADMIN_URL || 'postgres://postgres:postgres@localhost:5432/postgres';
+
+// Run from an empty temp dir so a developer's own .env (searched upward from the cwd) can never leak into the tests.
+function isolatedCwd() { return fs.mkdtempSync(path.join(os.tmpdir(), 'blog-e2e-')); }
 
 export function freePort() {
   return new Promise((resolve, reject) => {
@@ -37,7 +42,7 @@ export async function createDatabase() {
 }
 
 export function cli(dbUrl, ...args) {
-  const r = spawnSync('dotnet', [dll, 'migrate', ...args], { env: { ...process.env, DATABASE_URL: dbUrl }, encoding: 'utf8', cwd: appDir });
+  const r = spawnSync('dotnet', [dll, 'migrate', ...args], { env: { ...process.env, DATABASE_URL: dbUrl }, encoding: 'utf8', cwd: isolatedCwd() });
   return { code: r.status, out: (r.stdout || '') + (r.stderr || '') };
 }
 
@@ -45,7 +50,7 @@ export async function startApp(dbUrl, extraEnv = {}) {
   const port = await freePort();
   const env = { ...process.env, PORT: String(port), DATABASE_URL: dbUrl, PBKDF2_ITERATIONS: '1000', MIGRATE_ON_START: 'false',
     RATE_LIMIT_PER_MINUTE: '1000', ...extraEnv };
-  const child = spawn('dotnet', [dll], { env, cwd: appDir });
+  const child = spawn('dotnet', [dll], { env, cwd: isolatedCwd() });
   let log = '';
   const listeners = new Set();
   const onData = d => { log += d; listeners.forEach(f => f()); };

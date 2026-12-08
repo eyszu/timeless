@@ -6,11 +6,13 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- When you copy this starter out of the Enigma repo, point these at the Enigma project files or packages. -->
-    <ProjectReference Include="../../../Enigma/Enigma/Enigma.csproj" />
-    <ProjectReference Include="../../../Enigma/Enigma.Postgres/Enigma.Postgres.csproj" />
+    <ProjectReference Include="../../../src/Enigma/Enigma.csproj" />
+    <ProjectReference Include="../../../src/Enigma.Postgres/Enigma.Postgres.csproj" />
+    <ProjectReference Include="../../../src/Blink.Enigma/Blink.Enigma.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="migrations/**" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="views/**" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="wwwroot/**" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

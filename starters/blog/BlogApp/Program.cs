@@ -1,10 +1,13 @@
+using Blink;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using BlogApp;
 using Enigma;
 using Enigma.Postgres;
 
+string? envFile = DotEnv.Load();
 AppConfig cfg = AppConfig.FromEnvironment();
+if (envFile != null) { Console.WriteLine($"[blog] loaded settings from {envFile}"); }
 
 // ---- CLI: `dotnet BlogApp.dll migrate up|down [n]|status|new <name>` -------------------------------------------
 if (args.Length > 0 && args[0] == "migrate")
@@ -32,6 +35,8 @@ if (cfg.MigrateOnStart)
 }
 
 Console.WriteLine($"[blog] emails: {mail.SenderName}{(cfg.Smtp != null ? $" via {cfg.Smtp.Host}:{cfg.Smtp.Port}" : " (printed to this console; set SMTP_HOST to really send)")}");
+
+app.UseBlink(Path.Combine(AppContext.BaseDirectory, "views"));
 
 // ---- middleware -------------------------------------------------------------------------------------------------
 app.Use(Middlewares.Logger());
@@ -74,7 +79,7 @@ PostsApi.Map(app, db);
 
 app.NotFound((req, res) => req.PreferJson
     ? throw new ApiException(404, "not_found", $"No route for {req.Method} {req.Path}")
-    : res.Status(404).Html("<!doctype html><meta charset=utf-8><link rel=stylesheet href=/style.css><main class=card><h1>404</h1><p>Page not found.</p><p><a href=/>Home</a></p></main>"));
+    : res.Status(404).Render("404"));
 
 Console.WriteLine($"[blog] listening on {cfg.BaseUrl} (port {cfg.Port})");
 app.Listen(cfg.Port);
